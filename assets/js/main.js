@@ -22,10 +22,14 @@ const ICON = {
 
 /* ---------- Header, rodapé e botão flutuante (iguais em todas as páginas) ---------- */
 const PAGES = [
-  { id: "home", href: "index.html", label: "Início" },
-  { id: "sobre", href: "sobre.html", label: "Quem somos" },
-  { id: "produtos", href: "produtos.html", label: "Produtos" },
-  { id: "especificacoes", href: "especificacoes.html", label: "Informações técnicas" },
+  { id: "home", href: "index.html", label: "Início", short: "Início",
+    icon: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>' },
+  { id: "sobre", href: "sobre.html", label: "Quem somos", short: "Quem somos",
+    icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/>' },
+  { id: "produtos", href: "produtos.html", label: "Produtos", short: "Produtos",
+    icon: '<path d="M6 4h12l-1.6 16.2a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8Z"/><path d="M6.4 8.5h11.2"/>' },
+  { id: "especificacoes", href: "especificacoes.html", label: "Informações técnicas", short: "Ficha técnica",
+    icon: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>' },
 ];
 
 function socialButtons(cls = "icon-btn") {
@@ -52,7 +56,10 @@ function renderChrome() {
       </nav>
       <div class="header__social">${socialButtons()}</div>
       <button class="menu-toggle" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>`;
+    </div>
+    <nav class="mnav container" aria-label="Navegação">
+      ${PAGES.map(p => `<a href="${p.href}"${p.id === page ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.icon}</svg><span>${p.short}</span></a>`).join("")}
+    </nav>`;
   document.body.prepend(header);
 
   // Texto dos botões no menu mobile
