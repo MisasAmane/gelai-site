@@ -56,10 +56,7 @@ function renderChrome() {
       </nav>
       <div class="header__social">${socialButtons()}</div>
       <button class="menu-toggle" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-    <nav class="mnav container" aria-label="Navegação">
-      ${PAGES.map(p => `<a href="${p.href}"${p.id === page ? ' aria-current="page"' : ""}>${p.short}</a>`).join("")}
-    </nav>`;
+    </div>`;
   document.body.prepend(header);
 
   // Texto dos botões no menu mobile
