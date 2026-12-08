@@ -195,8 +195,9 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- Marquee de sabores ---------- */
 .marquee { background: var(--sun); color: var(--ink); overflow: hidden; padding: 18px 0; position: relative; z-index: 4; }
-.marquee__track { display: flex; gap: 48px; width: max-content; animation: marquee 32s linear infinite; }
-.marquee span { font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(20px, 2.4vw, 30px); display: inline-flex; align-items: center; gap: 48px; white-space: nowrap; }
+/* faixa infinita: 4 cópias da lista; anda metade (2 cópias) e recomeça sem emenda */
+.marquee__track { display: flex; width: max-content; animation: marquee 70s linear infinite; will-change: transform; }
+.marquee span { font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(20px, 2.4vw, 30px); display: inline-flex; align-items: center; gap: 48px; padding-right: 48px; white-space: nowrap; }
 .marquee span::after { content: "✦"; font-style: normal; font-size: .7em; color: var(--blue-deep); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -388,6 +389,7 @@ button { font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
+  .marquee__track { animation: marquee 110s linear infinite !important; } /* faixa de sabores continua, bem devagar */
 }
 
 /* ---------- Responsivo ---------- */
