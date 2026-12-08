@@ -58,7 +58,7 @@ function renderChrome() {
       <button class="menu-toggle" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
     <nav class="mnav container" aria-label="Navegação">
-      ${PAGES.map(p => `<a href="${p.href}"${p.id === page ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.icon}</svg><span>${p.short}</span></a>`).join("")}
+      ${PAGES.map(p => `<a href="${p.href}"${p.id === page ? ' aria-current="page"' : ""}>${p.short}</a>`).join("")}
     </nav>`;
   document.body.prepend(header);
 
