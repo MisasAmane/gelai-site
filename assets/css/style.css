@@ -66,7 +66,6 @@ button { font: inherit; cursor: pointer; }
   display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px;
   font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--blue-deep);
 }
-.eyebrow::before { content: ""; width: 28px; height: 3px; border-radius: 3px; background: var(--sun); }
 .section--blue .eyebrow { color: var(--sun); }
 .text-sun { color: var(--sun); }
 .text-blue { color: var(--blue-deep); }
@@ -178,6 +177,7 @@ button { font: inherit; cursor: pointer; }
   position: absolute; border-radius: 30%; background: linear-gradient(140deg, rgba(255,255,255,.55), rgba(255,255,255,.06));
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); backdrop-filter: blur(2px);
   animation: drift 14s ease-in-out infinite;
+  transition: translate .6s cubic-bezier(.2,.7,.2,1); will-change: transform, translate; /* translate = parallax da rolagem (main.js) */
 }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes drift { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-26px) rotate(18deg); } }
@@ -390,6 +390,7 @@ button { font: inherit; cursor: pointer; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
   .marquee__track { animation: marquee 110s linear infinite !important; } /* faixa de sabores continua, bem devagar */
+  .cubes i { animation-name: drift !important; animation-timing-function: ease-in-out !important; animation-iteration-count: infinite !important; transition: translate .6s cubic-bezier(.2,.7,.2,1) !important; } /* cubos seguem flutuando (duração/atraso vêm do main.js) */
 }
 
 /* ---------- Responsivo ---------- */

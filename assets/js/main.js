@@ -152,12 +152,38 @@ function initCubes() {
       Object.assign(c.style, {
         width: s + "px", height: s + "px",
         left: Math.random() * 100 + "%", top: Math.random() * 100 + "%",
-        animationDelay: -Math.random() * 14 + "s", animationDuration: 10 + Math.random() * 10 + "s",
         opacity: .35 + Math.random() * .5,
       });
+      // "important" para valer mesmo com animações reduzidas no sistema
+      c.style.setProperty("animation-delay", -Math.random() * 14 + "s", "important");
+      c.style.setProperty("animation-duration", 12 + Math.random() * 10 + "s", "important");
+      // profundidade do parallax: cubos maiores andam mais (parecem mais perto)
+      c.dataset.depth = (0.08 + (s - 22) / 46 * 0.32).toFixed(3) * (Math.random() < .5 ? 1 : -1);
       box.append(c);
     }
   });
+  initCubesParallax();
+}
+
+/* Parallax: os cubos ficam presos à sua seção, mas sobem/descem conforme a rolagem */
+function initCubesParallax() {
+  const boxes = [...document.querySelectorAll(".cubes")];
+  if (!boxes.length) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = innerHeight;
+    boxes.forEach(box => {
+      const r = box.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return; // fora da tela: não calcula
+      const offset = (r.top + r.height / 2) - vh / 2;   // distância do centro da seção ao centro da tela
+      box.querySelectorAll("i").forEach(c => { c.style.translate = `0 ${(offset * c.dataset.depth).toFixed(1)}px`; });
+    });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  update();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
