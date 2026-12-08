@@ -423,7 +423,7 @@ button { font: inherit; cursor: pointer; }
   .hero__sticker--b { right: -6px; top: -7%; }
   .steps { grid-template-columns: 1fr; }
   .spec__aside { position: static; }
-  .cta__logo { justify-self: start; width: 200px; }
+  .cta__logo { justify-self: center; width: 200px; margin-inline: auto; }
 }
 @media (min-width: 901px) { .nav .nav__social, .mnav { display: none; } }
 @media (max-width: 600px) {
