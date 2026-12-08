@@ -42,7 +42,7 @@ body {
   background: var(--white); line-height: 1.6; font-size: 17px;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
@@ -353,7 +353,7 @@ button { font: inherit; cursor: pointer; }
 }
 .cta .h2 { margin: 0; }
 .cta p { color: rgba(255,255,255,.86); margin: 18px 0 0; max-width: 46ch; }
-.cta__logo { justify-self: end; width: min(320px, 100%); transform: rotate(-6deg); filter: drop-shadow(0 20px 30px rgba(0,10,60,.35)); }
+.cta__logo { justify-self: end; width: min(320px, 100%); height: auto; aspect-ratio: 900/557; object-fit: contain; transform: rotate(-6deg); filter: drop-shadow(0 20px 30px rgba(0,10,60,.35)); }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--ink); color: rgba(255,255,255,.78); padding: 80px 0 34px; margin-top: clamp(72px, 10vw, 140px); }
